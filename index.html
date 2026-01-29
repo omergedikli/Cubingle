@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoTimer - Rubik's Cube Timer | Cube Timer</title>
+    <meta name="description" content="YoTimer is a free online Rubik's Cube Timer. Use this cube timer to time your Rubik's Cube solves and improve your speed. Supports various cube types including 2x2, 3x3, 4x4, Pyraminx, Skewb, and more.">
+    <meta name="keywords" content="cube timer, rubik's cube timer, speedcubing timer, online cube timer, puzzle timer, 3x3 timer, yotimer, yotimer.com">
+    <meta property="og:title" content="YoTimer - Rubik's Cube Timer | Cube Timer">
+    <meta property="og:description" content="YoTimer is a free online Rubik's Cube Timer. Time your cube solves and improve your speedcubing skills. Supports various cube types.">
+    <meta property="og:image" content="https://yotimer.com/assets/images/logoyotimer.png">
+    <meta property="og:url" content="https://yotimer.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B1NPB5CS67"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-B1NPB5CS67');
+    </script>
+    
+
+
+    
+    <link rel="preload" href="assets/css/styles.css?v=10.0.1" as="style">
+    <link rel="stylesheet" href="assets/css/styles.css?v=10.0.1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/images/favicon.png" type="image/png">
+    <link rel="canonical" href="https://yotimer.com/">
+  
+   
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "YoTimer - Rubik's Cube Timer",
+            "url": "https://yotimer.com",
+            "description": "YoTimer is a free online Rubik's Cube Timer. Use this cube timer to time your Rubik's Cube solves and improve your speed. Features include session management, statistics tracking, and various puzzle types support.",
+            "applicationCategory": "Sports",
+            "operatingSystem": "Any",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "featureList": [
+                "Multiple puzzle types (2x2, 3x3, 4x4, 5x5, 6x6, 7x7, Pyraminx, Skewb, etc.)",
+                "Session management",
+                "Statistics tracking",
+                "WCA inspection timer",
+                "Dark mode support",
+                "Mobile friendly"
+            ],
+            "browserRequirements": "Requires JavaScript. Works on all modern browsers.",
+            "creator": {
+                "@type": "Organization",
+                "name": "YoTimer",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://yotimer.com/assets/images/logoyotimer.png"
+                }
+            },
+            "keywords": "cube timer, rubik's cube timer, speedcubing timer, online cube timer, puzzle timer, 3x3 timer, yotimer, yotimer.com",
+            "inLanguage": "en",
+            "isAccessibleForFree": true
+        }
+    </script>
+    
+    
+    <script>
+        customElements.whenDefined('twisty-player').then(() => {
+            console.log("First twisty-player on page:", document.querySelector("twisty-player"));
+        });
+    </script>
+
+    <script  src="https://cdn.cubing.net/v0/js/cubing/twisty" type="module"></script>
+    <script  src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Side Menu -->
+    <div class="side-menu">
+        <div class="menu-header">
+            <img src="assets/images/logoyotimer.png" alt="YoTimer Logo" class="menu-logo" loading="lazy">
+            <span class="menu-header-text">YoTimer</span>
+        </div>
+        <nav class="menu-items">
+            <a href="#" class="menu-item active" data-section="timer-section">
+                <i class="fas fa-clock"></i>
+                <span>Timer</span>
+            </a>
+            <a href="#" class="menu-item" data-section="stats-section">
+                <i class="fas fa-chart-line"></i>
+                <span>Stats</span>
+            </a>
+            <a href="#" class="menu-item" data-section="solves-section">
+                <i class="fas fa-cube"></i>
+                <span>Solves</span>
+            </a>
+            <a href="#" class="menu-item" data-section="sessions-section">
+                <i class="fas fa-layer-group"></i>
+                <span>Sessions</span>
+            </a>
+            <a href="#" class="menu-item" data-section="settings-section">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+    
+    <div class="container">
+        <div class="header-wrapper">
+            <header>
+                <a href="https://yotimer.com">
+                    <img src="assets/images/logoyotimer.png" alt="YoTimer - Free Online Rubik's Cube Timer Logo">
+                </a>
+                <h1 class="full-title">YoTimer - Rubik's Cube Timer</h1>
+                <h1 class="short-title">YoTimer</h1>
+                <i id="dark-mode-toggle" class="fa-solid fa-moon"></i>
+            </header>
+            <!-- Menu Toggle Button -->
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Add this right after the menu toggle button -->
+        <div class="menu-overlay"></div>
+
+        <div class="content-sections">
+            <!-- Timer Section (Home) -->
+            <div class="content-section active" id="timer-section">
+                <div class="intro">
+                    <p>Welcome to YoTimer, your free online <strong>Rubik's Cube Timer</strong>. Time your cube solves, track your progress, and improve your speedcubing skills with our <strong>cube timer</strong>.</p>
+                </div>
+                <div class="main-content">
+                    <div class="timer-section">
+                        <div id="scramble">
+                            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                <p id="scramble-text">-</p>
+                                <i id="edit-scramble" class="fa-solid fa-edit" style="cursor: pointer; color: var(--button-bg);" title="Edit Scramble"></i>
+                            </div>
+                            <div id="manual-scramble-container" style="display: none; margin-top: 10px;">
+                                <input type="text" id="manual-scramble-input" placeholder="Enter custom scramble" style="width: 80%; padding: 8px; border-radius: 10px; border: 2px solid var(--button-bg); background: var(--timer-bg); color: var(--text-color);">
+                                <button id="apply-scramble" style="padding: 8px 16px; background: var(--button-bg); color: white; border: none; border-radius: 10px; cursor: pointer; margin-left: 8px;">Apply</button>
+                            </div>
+                        </div>
+                        <div class="timer-container">
+                            <div id="timer">0.00</div>
+                            <div id="manual-time-input-container" style="display: none;">
+                                <input type="text" 
+                                       id="manual-time-input" 
+                                       placeholder="Enter time (e.g., 1:23.45 or 23.45)"
+                                       autocomplete="off">
+                                <button id="submit-manual-time">Enter</button>
+                            </div>
+                            <div id="twisty-player-container">
+                                <twisty-player
+                                style="width: 210px;
+                                height: 210px;"
+                                alg=""
+                                puzzle="3x3x3"
+                                visualization="3D"
+                                background="none" 
+                                control-panel="none" 
+                                hint-facelets="none" 
+                                id="twisty-player"></twisty-player>
+                            </div>
+                        </div>
+
+                        <div id="instructions" style="margin-bottom: 15px;">Press Space or Touch to Start/Stop</div> 
+                        <div class="select-container">
+                            <div class="visualization-toggle">
+                                <i class="fa-solid fa-cube"></i>
+                                <span>3D</span>
+                            </div>
+                            <select id="category-select">
+                                <option value="3x3">3x3</option>
+                                <option value="2x2">2x2</option>
+                                <option value="4x4">4x4</option>
+                                <option value="5x5">5x5</option>
+                                <option value="6x6">6x6</option>
+                                <option value="7x7">7x7</option>
+                                <option value="square-1">Square-1</option>
+                                <option value="skewb">Skewb</option>
+                                <option value="pyraminx">Pyraminx</option>
+                                <option value="megaminx">Megaminx</option>
+                                <option value="fto">FTO</option>
+                                <option value="clock">Clock</option>
+                            </select>
+                            <select id="startMethod">
+                                <option value="space">Press Space</option>
+                                <option value="holdSpace">Hold Space</option>
+                                <option value="manual">Manual Time Entry</option>
+                            </select>
+                            <div class="toggle-button sound-toggle">
+                                <i class="fa-solid fa-volume-up"></i>
+                            </div>
+                        </div>
+                        <!-- Session Controls -->
+                        <div class="session-controls">
+                            <div class="session-select-icons">
+                                <select id="session-select">
+                                    <option value="1">Session 1</option>
+                                </select>
+                                <div class="session-icons">
+                                    <i id="new-session-icon" class="fa-solid fa-plus-circle" title="New Session"></i>
+                                    <i id="rename-session-icon" class="fa-solid fa-edit" title="Rename Session"></i>
+                                    <i id="delete-session-icon" class="fa-solid fa-trash" title="Delete Session"></i>
+                                </div>
+                            </div>
+                            <div class="reset-wca-controls">
+                                <div class="toggle-button wca-inspection-toggle">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <span>Inspection</span>
+                                </div>
+                                <button id="resetButton">Reset Times</button>
+                            </div>
+                        </div>
+                        <div id="stats">
+                            <div class="stat">
+                                <div>AO5</div>
+                                <div id="ao5">- <i class="fa-solid fa-info-circle"></i></div>
+                            </div>
+                            <div class="stat">
+                                <div>AO12</div>
+                                <div id="ao12">- <i class="fa-solid fa-info-circle"></i></div>
+                            </div>
+                            <div class="stat">
+                                <div>MO3</div>
+                                <div id="mo3">-</div>
+                            </div>
+                            <div class="stat">
+                                <div>PB <i class="fa-solid fa-trophy"></i></div>
+                                <div id="pb">- <i class="fa-solid fa-info-circle"></i></div>
+                            </div>
+                        </div>
+                        <div id="chartContainer">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                    </div>
+                    <div id="times-list">
+                        <h3>Times</h3>
+                        <ul id="times-ul"></ul>
+                    </div>
+                </div>
+                
+                <!-- Article Section (only visible in timer) -->
+                <article class="article-section">
+                    <h1>Master Your Speedcubing Skills with YoTimer: The Ultimate Rubik's Cube Timer</h1>
+                    <p>Looking for the best Rubik's Cube timer to track your solves? Discover how YoTimer.com can help you improve your speedcubing skills with its advanced features and user-friendly interface.</p>
+
+                    <h2>Table of Contents</h2>
+                    <ul>
+                        <li><a href="#why-timing-matters">Why Timing Matters in Speedcubing</a></li>
+                        <li><a href="#introducing-yotimer">Introducing YoTimer: Your Go-To Cube Timer</a></li>
+                        <li><a href="#user-friendly">User-Friendly Interface</a></li>
+                        <li><a href="#customizable-settings">Customizable Settings</a></li>
+                        <li><a href="#scramble-generator">Scramble Generator</a></li>
+                        <li><a href="#statistics-tracking">Statistics Tracking</a></li>
+                        <li><a href="#multi-device">Multi-Device Compatibility</a></li>
+                        <li><a href="#how-to-use">How to Use YoTimer for Your Rubik's Cube Practice</a></li>
+                        <li><a href="#advanced-features">Advanced Features of YoTimer</a></li>
+                        <li><a href="#tips">Tips to Improve Your Speedcubing with YoTimer</a></li>
+                        <li><a href="#testimonials">Testimonials from YoTimer Users</a></li>
+                        <li><a href="#faq">Frequently Asked Questions</a></li>
+                        <li><a href="#upcoming-features">Upcoming Features to Look Forward To</a></li>
+                        <li><a href="#conclusion">Conclusion</a></li>
+                    </ul>
+
+                    <p>Are you passionate about speedcubing and searching for the perfect Rubik's Cube timer to elevate your solving experience? Look no further than YoTimer.com, the ultimate cube timer designed to help you enhance your skills, beat your personal records, and join a community of like-minded enthusiasts.</p>
+
+                    <h2 id="why-timing-matters">Why Timing Matters in Speedcubing</h2>
+                    <p>Timing your solves is essential for any serious speedcuber. A reliable Rubik's Cube timer not only tracks your performance but also helps you identify areas for improvement. By analyzing your solve times, you can:</p>
+                    <ul>
+                        <li>Measure Progress: See how your times decrease as you practice and learn new techniques.</li>
+                        <li>Identify Weaknesses: Pinpoint stages in your solve that need improvement, such as cross, F2L, OLL, or PLL.</li>
+                        <li>Set Goals: Establish benchmarks and strive to achieve new personal bests.</li>
+                        <li>Stay Motivated: Keep yourself engaged by tracking your improvements over time.</li>
+                    </ul>
+
+                    <h2 id="introducing-yotimer">Introducing YoTimer: Your Go-To Cube Timer</h2>
+                    <p>YoTimer.com is a feature-rich online cube timer that caters to all your speedcubing needs. Here's why YoTimer stands out from the rest:</p>
+
+                    <h3 id="user-friendly">User-Friendly Interface</h3>
+                    <p>With its intuitive design, YoTimer is easy to navigate, allowing you to focus on your solves without any distractions. The clean layout ensures that all essential features are easily accessible, even for beginners.</p>
+
+                    <h3 id="customizable-settings">Customizable Settings</h3>
+                    <p>YoTimer allows you to adjust the timer settings to suit your preferences:</p>
+                    <ul>
+                        <li>Keyboard Shortcuts: Start and stop the timer using customizable keyboard keys.</li>
+                        <li>Inspection Time: Set an inspection time before the solve begins, just like in official competitions.</li>
+                        <li>Sound Alerts: Enable or disable sound cues for start, stop, and inspection countdowns.</li>
+                    </ul>
+
+                    <h3 id="scramble-generator">Scramble Generator</h3>
+                    <p>Practice under various conditions with YoTimer's built-in scramble generator:</p>
+                    <ul>
+                        <li>Multiple Puzzle Types: Generate scrambles for 2x2 through 7x7 cubes, Pyraminx, Megaminx, Skewb, and more.</li>
+                        <li>WCA-Compliant Scrambles: Use scrambles that meet official competition standards.</li>
+                        <li>Visual Scramble Representation: View graphical representations of scrambles to better understand cube orientations.</li>
+                    </ul>
+
+                    <h3 id="statistics-tracking">Statistics Tracking</h3>
+                    <p>Keep track of your performance with detailed statistics:</p>
+                    <ul>
+                        <li>Average Times: View your average solve times over sessions (e.g., Ao5, Ao12, Ao100).</li>
+                        <li>Best Solves: Highlight your fastest times and strive to beat them.</li>
+                        <li>Solve History: Access a log of all your solves to monitor progress over days, weeks, or months.</li>
+                        <li>Graphical Analysis: Visualize your improvement trends with interactive graphs.</li>
+                    </ul>
+
+                    <h3 id="multi-device">Multi-Device Compatibility</h3>
+                    <p>YoTimer is optimized for all devices:</p>
+                    <ul>
+                        <li>Desktop and Laptop: Use YoTimer on any web browser without the need for downloads.</li>
+                        <li>Smartphones and Tablets: Practice on the go with a mobile-friendly interface that retains full functionality.</li>
+                        <li>Cloud Syncing: Save your times and settings across devices (requires account login).</li>
+                    </ul>
+
+                    <h2 id="how-to-use">How to Use YoTimer for Your Rubik's Cube Practice</h2>
+                    <p>Using YoTimer is straightforward. Follow these simple steps to get started:</p>
+                    <ol>
+                        <li>Visit YoTimer.com: Access the cube timer from any web browser.</li>
+                        <li>Create an Account (Optional): Sign up to save your statistics and settings across devices.</li>
+                        <li>Select Your Puzzle Type: Choose from different puzzles like 2x2, 3x3, 4x4, and more.</li>
+                        <li>Customize Settings: Adjust inspection time, keyboard shortcuts, and other preferences.</li>
+                        <li>Scramble Your Cube: Use the provided scramble sequence to set up your cube.</li>
+                        <li>Start the Timer: Begin your solve by pressing the designated start button or keyboard shortcut.</li>
+                        <li>Stop the Timer: Once you've completed the solve, stop the timer to record your time.</li>
+                        <li>Review Your Stats: Analyze your performance using the detailed statistics provided.</li>
+                    </ol>
+
+                    <h2 id="advanced-features">Advanced Features of YoTimer</h2>
+                    <h3>Session Management</h3>
+                    <p>Organize your practice sessions effectively:</p>
+                    <ul>
+                        <li>Multiple Sessions: Create different sessions for various puzzles or practice focuses.</li>
+                        <li>Session Statistics: View stats specific to each session to track progress in different areas.</li>
+                    </ul>
+
+                    <h3>Custom Scrambles</h3>
+                    <p>Tailor your practice with custom scrambles:</p>
+                    <ul>
+                        <li>Specific Cases: Practice particular algorithms by generating scrambles that lead to specific cube states.</li>
+                        <li>Algorithm Training: Input custom sequences to drill specific moves.</li>
+                    </ul>
+
+                    <h3>Dark Mode</h3>
+                    <p>Reduce eye strain during late-night practice sessions with YoTimer's dark mode feature.</p>
+
+                    <h3>Community and Social Sharing</h3>
+                    <ul>
+                        <li>Share Your Times: Post your best solves directly to social media platforms.</li>
+                        <li>Leaderboards (Coming Soon): Compete with friends and other users worldwide.</li>
+                    </ul>
+
+                    <h2 id="tips">Tips to Improve Your Speedcubing with YoTimer</h2>
+                    <ul>
+                        <li>Regular Practice: Consistency is key. Use YoTimer daily to practice and track your improvements.</li>
+                        <li>Learn New Algorithms: Expand your repertoire by learning new OLL and PLL algorithms.</li>
+                        <li>Analyze Your Solves: Use YoTimer's solve history to review your solves and identify areas for improvement.</li>
+                        <li>Set Incremental Goals: Use the statistics to set realistic, incremental goals.</li>
+                        <li>Join the Community: Connect with other speedcubers through forums, social media, and YoTimer's upcoming community features.</li>
+                    </ul>
+
+                    <h2 id="testimonials">Testimonials from YoTimer Users</h2>
+                    <blockquote>
+                        <p>"YoTimer has been a game-changer for my practice sessions. The detailed statistics and easy-to-use interface have helped me shave seconds off my average times."</p>
+                        <footer>- Alex P., Competitive Speedcuber</footer>
+                    </blockquote>
+
+                    <blockquote>
+                        <p>"I love how accessible YoTimer is. I can practice on my phone during my commute and pick up right where I left off on my laptop at home."</p>
+                        <footer>- Maria L., Casual Cuber</footer>
+                    </blockquote>
+
+                    <h2 id="faq">Frequently Asked Questions</h2>
+                    <h3>Is YoTimer free to use?</h3>
+                    <p>Yes, YoTimer.com is completely free to use. Simply visit the website and start timing your solves instantly. Additional premium features may be introduced in the future, but the core functionalities will remain free.</p>
+
+                    <h3>Do I need to download any software to use YoTimer?</h3>
+                    <p>No downloads are necessary. YoTimer is a web-based application accessible through any modern web browser.</p>
+
+                    <h3>Can I use YoTimer on my smartphone?</h3>
+                    <p>Absolutely! YoTimer is optimized for all devices, including smartphones and tablets, so you can practice anywhere, anytime.</p>
+
+                    <h3>Does YoTimer support other puzzles besides the Rubik's Cube?</h3>
+                    <p>Yes, YoTimer supports various puzzles, including:</p>
+                    <ul>
+                        <li>NxN Cubes: 2x2, 3x3, 4x4, 5x5, 6x6, and 7x7</li>
+                        <li>Non-Cubic Puzzles: Pyraminx, Megaminx, Skewb, Square-1, and more</li>
+                        <li>Custom Puzzles: Stay tuned for updates as we add support for additional puzzles</li>
+                    </ul>
+
+                    <h3>How do I report a bug or suggest a feature?</h3>
+                    <p>We value user feedback! Please use the contact form on YoTimer.com to report issues or suggest new features.</p>
+
+                    <h2 id="upcoming-features">Upcoming Features to Look Forward To</h2>
+                    <p>At YoTimer, we're constantly working to improve your speedcubing experience. Here's what's coming soon:</p>
+                    <ul>
+                        <li>Global Leaderboards: Compete with speedcubers worldwide and see where you rank.</li>
+                        <li>Algorithm Trainer: Access a library of algorithms and practice them directly within YoTimer.</li>
+                        <li>Community Challenges: Participate in weekly or monthly challenges to win badges and prizes.</li>
+                        <li>Customization Themes: Personalize your timer with different themes and color schemes.</li>
+                    </ul>
+
+                    <div id="conclusion">
+                        <h2>Conclusion</h2>
+                        <p>A reliable Rubik's Cube timer is an indispensable tool for any speedcuber aiming to improve their skills. With its advanced features, user-friendly interface, and commitment to continuous improvement, YoTimer.com is the ideal cube timer to help you track your progress and achieve new personal bests.</p>
+                        <p>Whether you're just starting your speedcubing journey or you're a seasoned competitor, YoTimer provides the tools you need to succeed. Join the growing community of satisfied users and take your speedcubing to the next level!</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Stats Section -->
+            <!-- Stats Section -->
+            <div class="content-section" id="stats-section">
+                <div class="stats-container">
+                    <h2>Statistics</h2>
+
+                    <!-- Filters: Category & Session -->
+                    <div class="stats-filters">
+                        <select id="stats-category-picker">
+                            <option value="3x3">3x3</option>
+                            <option value="2x2">2x2</option>
+                            <option value="4x4">4x4</option>
+                            <option value="5x5">5x5</option>
+                            <option value="6x6">6x6</option>
+                            <option value="7x7">7x7</option>
+                            <option value="square-1">Square-1</option>
+                            <option value="skewb">Skewb</option>
+                            <option value="pyraminx">Pyraminx</option>
+                            <option value="megaminx">Megaminx</option>
+                            <option value="fto">FTO</option>
+                            <option value="clock">Clock</option>
+                        </select>
+                        <select id="stats-session-picker"></select>
+                    </div>
+
+                    <!-- Overview Metrics -->
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Solves</span>
+                            <span class="stat-value" id="stats-total-solves">-</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Mean</span>
+                            <span class="stat-value" id="stats-mean">-</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Personal Best</span>
+                            <span class="stat-value" id="stats-pb">-</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Ao5</span>
+                            <span class="stat-value" id="stats-ao5">-</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Ao12</span>
+                            <span class="stat-value" id="stats-ao12">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts">
+                        <div class="chart-card">
+                            <h3>Progress Over Time</h3>
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Time Distribution</h3>
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Stats -->
+                    <div class="detailed-stats">
+                        <h3>Detailed Averages</h3>
+                        <table class="stats-table">
+                            <tr>
+                                <td>Ao50</td>
+                                <td id="stats-ao50">-</td>
+                            </tr>
+                            <tr>
+                                <td>Ao100</td>
+                                <td id="stats-ao100">-</td>
+                            </tr>
+                            <tr>
+                                <td>Standard Deviation</td>
+                                <td id="stats-std-dev">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Solves Section -->
+            <div class="content-section" id="solves-section">
+                <div class="solves-container">
+                    <h2>Solve History</h2>
+                    
+                    <!-- Solves Controls -->
+                    <div class="solves-controls">
+                        <div class="solves-filters">
+                            <select id="solves-category-filter">
+                                <option value="3x3">3x3</option>
+                                <option value="2x2">2x2</option>
+                                <option value="4x4">4x4</option>
+                                <option value="5x5">5x5</option>
+                                <option value="6x6">6x6</option>
+                                <option value="7x7">7x7</option>
+                                <option value="square-1">Square-1</option>
+                                <option value="skewb">Skewb</option>
+                                <option value="pyraminx">Pyraminx</option>
+                                <option value="megaminx">Megaminx</option>
+                                <option value="fto">FTO</option>
+                                <option value="clock">Clock</option>
+                            </select>
+                            <select id="solves-session-filter">
+                                <!-- Will be populated dynamically -->
+                            </select>
+                            <select id="solves-time-filter">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                            <button id="sort-direction" class="action-button">
+                                <i class="fas fa-sort"></i>
+                                <span>Sort</span>
+                            </button>
+                        </div>
+                        <div class="solves-actions">
+                            <button id="export-solves" class="action-button">
+                                <i class="fas fa-file-export"></i>
+                                Export
+                            </button>
+                            <button id="delete-filtered" class="action-button warning">
+                                <i class="fas fa-trash"></i>
+                                Delete Filtered
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Solves Table -->
+                    <div class="solves-table-container">
+                        <table class="solves-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Time</th>
+                                    <th>Date</th>
+                                    <th>Scramble</th>
+                                    <th>Comment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="solves-table-body">
+                                <!-- Will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sessions Section -->
+            <div class="content-section" id="sessions-section">
+                <div class="sessions-container">
+                    <h2>Session Management</h2>
+                    
+                    <!-- Sessions Overview -->
+                    <div class="sessions-overview">
+                        <div class="sessions-category-select">
+                            <select id="sessions-category-picker">
+                                <option value="3x3">3x3</option>
+                                <option value="2x2">2x2</option>
+                                <option value="4x4">4x4</option>
+                                <option value="5x5">5x5</option>
+                                <option value="6x6">6x6</option>
+                                <option value="7x7">7x7</option>
+                                <option value="square-1">Square-1</option>
+                                <option value="skewb">Skewb</option>
+                                <option value="pyraminx">Pyraminx</option>
+                                <option value="megaminx">Megaminx</option>
+                                <option value="fto">FTO</option>
+                                <option value="clock">Clock</option>
+                            </select>
+                        </div>
+                        
+                        <div class="sessions-grid" id="sessions-grid">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                        <div class="sessions-actions">
+                            <button id="new-session-btn" class="action-button">
+                                <i class="fas fa-plus"></i>
+                                New Session
+                            </button>
+                            <button id="merge-sessions-btn" class="action-button">
+                                <i class="fas fa-object-group"></i>
+                                Merge Sessions
+                            </button>
+                            <button id="export-all-sessions" class="action-button">
+                                <i class="fas fa-file-export"></i>
+                                Export All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content-section" id="settings-section">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    
+                    <!-- Timer Colors -->
+                    <div class="settings-group timer-colors-section">
+                        <h3>Timer Colors</h3>
+                        <button id="reset-timer-colors" class="action-button">
+                            <i class="fas fa-undo"></i>
+                            Reset to Default
+                        </button>
+                        <div class="timer-colors-container">
+                            <div class="color-picker-item">
+                                <div class="color-preview">
+                                    <input type="color" id="timer-ready-color" value="#FF0000">
+                                    <div class="color-label">Ready</div>
+                                </div>
+                                <div class="color-description">Default state and after solve</div>
+                            </div>
+                            <div class="color-picker-item">
+                                <div class="color-preview">
+                                    <input type="color" id="timer-running-color" value="#27ae60">
+                                    <div class="color-label">Running</div>
+                                </div>
+                                <div class="color-description">While timer is running</div>
+                            </div>
+                            <div class="color-picker-item">
+                                <div class="color-preview">
+                                    <input type="color" id="timer-inspection-color" value="#FF0000">
+                                    <div class="color-label">Inspection</div>
+                                </div>
+                                <div class="color-description">During WCA inspection</div>
+                            </div>
+                            <div class="color-picker-item">
+                                <div class="color-preview">
+                                    <input type="color" id="timer-holding-color" value="#ff8000">
+                                    <div class="color-label">Holding</div>
+                                </div>
+                                <div class="color-description">When holding space/touch</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Display Settings -->
+                    <div class="settings-group">
+                        <h3>Display Settings</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label>Theme</label>
+                                <div class="theme-controls">
+                                    <button class="theme-btn active" data-theme="light">Light</button>
+                                    <button class="theme-btn" data-theme="dark">Dark</button>
+                                    <button class="theme-btn" data-theme="auto">Auto</button>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="scramble-text-size">Scramble Text Size</label>
+                                <select id="scramble-text-size">
+                                    <option value="small">Small</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="large">Large</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label>Timer Number Style</label>
+                                <div class="timer-style-controls">
+                                    <button class="timer-style-btn" data-timer-style="fixed">Fixed Width</button>
+                                    <button class="timer-style-btn" data-timer-style="dynamic">Dynamic</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-group">
+                        <h3>Data Management</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label>Export All Data</label>
+                                <button id="export-all-data" class="action-button">
+                                    <i class="fas fa-file-export"></i>
+                                    Export
+                                </button>
+                            </div>
+                            <div class="setting-item">
+                                <label>Import Data</label>
+                                <button id="import-data" class="action-button">
+                                    <i class="fas fa-file-import"></i>
+                                    Import
+                                </button>
+                            </div>
+                            <div class="setting-item warning-item">
+                                <label>Reset All Data</label>
+                                <button id="reset-all-data" class="action-button warning">
+                                    <i class="fas fa-trash"></i>
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 YoTimer. All rights reserved.</p>
+            <nav>
+                <a href="index.html">Timer</a>
+                <a href="pages/home.html" target="_blank">Home</a>
+                <a href="pages/about.html" target="_blank">About Us</a>
+                <a href="pages/privacy.html" target="_blank">Privacy Policy</a>
+            </nav>
+        </footer>
+    </div>
+
+    <div id="popup-container" class="popup-container">
+        <span class="close-btn">&times;</span>
+        <h2>Details</h2>
+        <div id="popup-content"></div>
+        <button class="copy-btn" id="copy-popup-btn">Copy</button>
+    </div>
+
+    
+      
+      
+
+    <!-- Solve Details Popup -->
+    <div id="solve-details-popup" class="popup">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2 class="solve-time">0.32</h2>
+                <div class="solve-actions">
+                    <button class="action-btn ok-btn">✓</button>
+                    <button class="action-btn plus2-btn">+2</button>
+                    <button class="action-btn dnf-btn">DNF</button>
+                    <button class="action-btn close-btn">×</button>
+                </div>
+            </div>
+            <div class="solve-info">
+                <div class="info-row">
+                    <label>Comment:</label>
+                    <input type="text" class="comment-input" placeholder="Add a comment...">
+                </div>
+                <div class="info-row">
+                    <label>Scramble:</label>
+                    <div class="scramble-text"></div>
+                </div>
+                <div class="info-row">
+                    <label>Date:</label>
+                    <div class="solve-date"></div>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <button class="footer-btn ok-btn">OK</button>
+                <button class="footer-btn stats-btn">1-solve stat.</button>
+                <button class="footer-btn retry-btn">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { randomScrambleForEvent } from "https://cdn.cubing.net/v0/js/cubing/scramble";
+        window.randomScrambleForEvent = randomScrambleForEvent;
+      </script>
+    <script defer src="assets/js/scripts.js?v=10.0.2"></script>
+    
+</body>
+</html>
